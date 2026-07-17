@@ -1,0 +1,5 @@
+spring:
+  application:
+    name: fluxia-core
+  profiles:
+    active: dev

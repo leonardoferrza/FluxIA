@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  fluxia-db:
+    image: ankane/pgvector:v0.5.1
+    container_name: fluxia-postgres
+    environment:
+      POSTGRES_USER: fluxia_admin
+      POSTGRES_PASSWORD: fluxia_password
+      POSTGRES_DB: fluxia_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - fluxia-db-data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  fluxia-cache:
+    image: redis:7-alpine
+    container_name: fluxia-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - fluxia-redis-data:/data
+    restart: unless-stopped
+
+volumes:
+  fluxia-db-data:
+  fluxia-redis-data:
