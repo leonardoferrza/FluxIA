@@ -1,18 +1,10 @@
 spring:
-  application:
-    name: fluxia-core
   datasource:
-    # URL de conexão direta fornecida pela Supabase
-    url: jdbc:postgresql://db.qvuqjbqwgligsyvtgvgg.supabase.co:5432/postgres
-    username: postgres.qvuqjbqwgligsyvtgvgg
-    password: MentalidadeSenior2026Fluxia
+    url: jdbc:postgresql://ep-shiny-cloud-aw57akfn-pooler.c-12.us-east-1.aws.neon.tech/neondb?sslmode=require
+    username: neondb_owner
+    password: 'npg_JuUvHlf73Bes'
     driver-class-name: org.postgresql.Driver
-    # CORREÇÃO: O Hikari precisa estar identado aqui, dentro de datasource
-    hikari:
-      connection-timeout: 60000 # Dá 60 segundos de margem para conexões externas oscilarem
-      maximum-pool-size: 5
   jpa:
-    database-platform: org.hibernate.dialect.PostgreSQLDialect
     hibernate:
       ddl-auto: update
     show-sql: true
@@ -21,11 +13,8 @@ spring:
         format_sql: true
   data:
     redis:
-      host: master-dory-151444.upstash.io
+      host: localhost
       port: 6379
-      password: gQAAAAAAAk-UAAIgcDFiNDcwOTRjMzhmMTY0NzA0ODEyMTE3YjYxNzI2NGE0MQ
-      ssl:
-        enabled: true
 
 jwt:
   secret: 494D5365637265744B6579466F72466C757869614170706C69636174696F6E
